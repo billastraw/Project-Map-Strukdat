@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigasi Multi Tujuan — Kampus ITS Sukolilo</title>
+
+    <!-- CSS Peta Leaflet versi 1.9.4 dari CDN jsdelivr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <!-- CSS tampilan aplikasi buatan sendiri -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="wadah-utama">
+        <!-- PANEL KIRI: kontrol, daftar titik, hasil rute, dan mode belajar -->
+        <aside class="panel-kiri">
+            <!-- 1. Header bergradasi biru tua ke biru -->
+            <header class="header-aplikasi">
+                <span class="label-matkul">Struktur Data &amp; Analisa Algoritma (EC234303)</span>
+                <h1>Navigasi Multi Tujuan</h1>
+                <p class="subjudul-header">Peta Kampus ITS Sukolilo, Surabaya</p>
+            </header>
+
+            <div class="isi-panel">
+                <!-- 2. Kartu Pilih Titik di Peta -->
+                <section class="kartu">
+                    <h2 class="judul-kartu">1. Pilih titik di peta</h2>
+                    <p class="petunjuk-kecil">
+                        Klik marker pertama sebagai <strong>titik awal (S)</strong>, lalu klik marker lain untuk menambah tujuan. Klik tujuan lagi untuk membatalkan.
+                    </p>
+
+                    <div class="blok-titik">
+                        <span class="label-kecil">Titik Awal</span>
+                        <div id="wadah-titik-awal" class="daftar-pilihan">
+                            <p class="teks-kosong">Belum dipilih — klik marker di peta</p>
+                        </div>
+                    </div>
+
+                    <div class="blok-titik">
+                        <span class="label-kecil">Daftar Tujuan</span>
+                        <div id="wadah-daftar-tujuan" class="daftar-pilihan">
+                            <p class="teks-kosong">Belum ada tujuan — klik marker berikutnya</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Kartu Pilih Cara Menjalankan Rute -->
+                <section class="kartu">
+                    <h2 class="judul-kartu">2. Pilih cara menjalankan rute</h2>
+                    <div class="grup-mode">
+                        <label class="kartu-radio aktif" id="label-mode-urut">
+                            <input type="radio" name="modeRute" value="urut" checked>
+                            <div class="isi-radio">
+                                <span class="judul-radio">Sesuai Urutan</span>
+                                <span class="keterangan-radio">Mengunjungi tujuan persis sesuai urutan yang Anda pilih (tiap ruas dicari lewat Dijkstra).</span>
+                            </div>
+                        </label>
+
+                        <label class="kartu-radio" id="label-mode-greedy">
+                            <input type="radio" name="modeRute" value="greedy">
+                            <div class="isi-radio">
+                                <span class="judul-radio">Otomatis (Greedy)</span>
+                                <span class="keterangan-radio">Selalu menuju titik terdekat lewat jalan yang belum dikunjungi (Nearest Neighbor).</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 4. Tombol Aksi Utama -->
+                <div class="baris-tombol">
+                    <button type="button" id="tombol-hitung" class="tombol tombol-utama">Hitung Rute</button>
+                    <button type="button" id="tombol-reset" class="tombol tombol-sekunder">Reset</button>
+                </div>
+
+                <!-- 5. Kartu Hasil Rute (tersembunyi sebelum dihitung) -->
+                <section class="kartu tersembunyi" id="kartu-hasil">
+                    <h2 class="judul-kartu">3. Hasil rute</h2>
+
+                    <!-- Urutan kunjungan sebagai chip -->
+                    <div id="wadah-chip-urutan" class="wadah-chip"></div>
+
+                    <!-- Rincian jarak tiap ruas -->
+                    <div id="wadah-rincian-ruas" class="daftar-ruas"></div>
+
+                    <!-- Kotak gelap total jarak -->
+                    <div class="kotak-total">
+                        <span class="label-total">Total Jarak Tempuh</span>
+                        <strong id="teks-total-jarak" class="angka-total">0 m</strong>
+                    </div>
+
+                    <!-- Satu kalimat perbandingan dengan mode lainnya -->
+                    <p id="teks-perbandingan" class="teks-perbandingan"></p>
+                </section>
+
+                <!-- 6. Kartu Mode Belajar: BFS & DFS -->
+                <section class="kartu">
+                    <h2 class="judul-kartu">Mode Belajar: BFS &amp; DFS</h2>
+                    <p class="petunjuk-kecil">
+                        Amati perbedaan urutan penelusuran graph mulai dari titik awal (atau Rektorat jika titik awal belum dipilih).
+                    </p>
+                    <div class="baris-tombol-belajar">
+                        <button type="button" id="tombol-bfs" class="tombol tombol-ungu">Jalankan BFS</button>
+                        <button type="button" id="tombol-dfs" class="tombol tombol-ungu-outline">Jalankan DFS</button>
+                    </div>
+                    <div id="wadah-hasil-penelusuran" class="kotak-penelusuran tersembunyi">
+                        <span id="judul-penelusuran" class="judul-penelusuran"></span>
+                        <p id="teks-urutan-penelusuran" class="teks-penelusuran"></p>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- AREA PETA: memenuhi sisa layar -->
+        <main class="area-peta">
+            <div id="peta"></div>
+        </main>
+    </div>
+
+    <!-- Notifikasi kecil (toast) di bawah layar untuk pesan error, tanpa alert() -->
+    <div id="notifikasi-toast" class="toast tersembunyi" role="status" aria-live="polite"></div>
+
+    <!-- Urutan script wajib: leaflet -> data.js -> algoritma.js -> app.js -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/algoritma.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
