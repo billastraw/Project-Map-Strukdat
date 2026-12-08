@@ -1,9 +1,7 @@
-# Aplikasi Navigasi Multi Tujuan — Kampus ITS Sukolilo
-
-Aplikasi web interaktif untuk menentukan rute kunjungan ke beberapa titik tujuan di Kampus ITS Sukolilo, Surabaya (mirip fitur multi-tujuan pada aplikasi transportasi daring). Seluruh algoritma struktur data graph dan pencarian rute ditulis secara mandiri menggunakan JavaScript murni tanpa library routing eksternal maupun framework.
+# Website Navigasi Multi Tujuan - Kampus ITS Sukolilo
+Web interaktif untuk menentukan rute kunjungan ke beberapa titik tujuan di Kampus ITS Sukolilo, Surabaya.
 
 ## Fitur Utama
-
 | Fitur | Keterangan |
 | :--- | :--- |
 | **Peta Interaktif ITS Sukolilo** | Menampilkan 14 lokasi penting kampus ITS dan 20 ruas jalan dua arah di atas peta OpenStreetMap. |
@@ -19,7 +17,7 @@ Aplikasi web interaktif untuk menentukan rute kunjungan ke beberapa titik tujuan
 
 ## Video Simulasi
 
-> **Link Video Simulasi:** `[Belum diisi — masukkan tautan YouTube / Google Drive video demo di sini]`
+> **Link Video Simulasi:**
 
 ---
 
