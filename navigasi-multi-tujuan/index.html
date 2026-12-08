@@ -16,9 +16,9 @@
         <aside class="panel-kiri">
             <!-- 1. Header bergradasi biru tua ke biru -->
             <header class="header-aplikasi">
-                <span class="label-matkul">Struktur Data &amp; Analisa Algoritma (EC234303)</span>
+                <span class="label-matkul">Nabilla Febriani 5024215060</span>
                 <h1>Navigasi Multi Tujuan</h1>
-                <p class="subjudul-header">Peta Kampus ITS Sukolilo, Surabaya</p>
+                <p class="subjudul-header">Peta Kampus ITS cabang Sukolilo, Surabaya</p>
             </header>
 
             <div class="isi-panel">
@@ -26,7 +26,7 @@
                 <section class="kartu">
                     <h2 class="judul-kartu">1. Pilih titik di peta</h2>
                     <p class="petunjuk-kecil">
-                        Klik marker pertama sebagai <strong>titik awal (S)</strong>, lalu klik marker lain untuk menambah tujuan. Klik tujuan lagi untuk membatalkan.
+                        Klik marker pertama sebagai <strong>titik awal</strong>, lalu klik marker lain untuk menambah tujuan. Klik tujuan lagi jika mau membatalkan.
                     </p>
 
                     <div class="blok-titik">
@@ -71,6 +71,19 @@
                     <button type="button" id="tombol-hitung" class="tombol tombol-utama">Hitung Rute</button>
                     <button type="button" id="tombol-reset" class="tombol tombol-sekunder">Reset</button>
                 </div>
+
+                <!-- Kontrol Animasi Kendaraan -->
+                <section class="kartu kartu-animasi" id="kartu-animasi">
+                    <div class="baris-judul-animasi">
+                        <h2 class="judul-kartu">Animasi Kendaraan</h2>
+                        <span id="status-animasi" class="status-animasi">Belum ada rute</span>
+                    </div>
+                    <div class="baris-tombol-animasi">
+                        <button type="button" id="tombol-mulai-animasi" class="tombol tombol-utama tombol-kecil" disabled>Mulai Animasi</button>
+                        <button type="button" id="tombol-jeda-animasi" class="tombol tombol-sekunder tombol-kecil" disabled>Jeda</button>
+                        <button type="button" id="tombol-ulangi-animasi" class="tombol tombol-pastel tombol-kecil" disabled>Ulangi</button>
+                    </div>
+                </section>
 
                 <!-- 5. Kartu Hasil Rute (tersembunyi sebelum dihitung) -->
                 <section class="kartu tersembunyi" id="kartu-hasil">
