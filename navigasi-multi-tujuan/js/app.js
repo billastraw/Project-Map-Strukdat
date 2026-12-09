@@ -22,7 +22,7 @@ const warnaRuas = [
     "#2563eb", // biru
     "#10b981", // hijau zamrud
     "#f59e0b", // kuning tua / amber
-    "#8b5cf6", // ungu
+    "#fb7185", // rose coral
     "#ec4899", // merah muda
     "#06b6d4", // sian
     "#84cc16", // hijau limau
@@ -143,13 +143,13 @@ function gambarSemuaJalanDasar() {
 
 /**
  * Membuat ikon lingkaran (L.divIcon) sesuai peran lokasi saat ini:
- * - ungu bernomor jika sedang dalam mode belajar BFS/DFS
+ * - kuning lembut bernomor jika sedang dalam mode belajar BFS/DFS
  * - hijau "S" jika titik awal
  * - oranye bernomor jika tujuan (mengikuti urutan kunjungan sebenarnya jika rute sudah dihitung)
- * - biru kecil jika lokasi biasa
+ * - pink lembut kecil jika lokasi biasa
  */
 function buatIkonMarker(idLokasi) {
-    // Cek mode belajar terlebih dahulu agar highlight ungu terlihat jelas
+    // Cek mode belajar terlebih dahulu agar highlight penelusuran terlihat jelas
     if (petaUrutanPenelusuran[idLokasi] !== undefined) {
         return L.divIcon({
             className: "wadah-ikon-marker",
@@ -234,7 +234,7 @@ function buatSemuaMarker() {
 }
 
 /**
- * Menghentikan animasi BFS/DFS jika sedang berjalan dan menghapus tanda ungu.
+ * Menghentikan animasi BFS/DFS jika sedang berjalan dan menghapus tanda penelusuran.
  */
 function hentikanModeBelajar() {
     if (timerAnimasiPenelusuran !== null) {
@@ -832,7 +832,7 @@ function jalankanModeBelajar(jenisAlgoritma) {
     teksUrutanPenelusuran.textContent = daftarNama.join(" → ");
     wadahHasilPenelusuran.classList.remove("tersembunyi");
 
-    // Nyalakan marker menjadi ungu satu per satu secara bertahap agar alurnya mudah diamati
+    // Nyalakan marker penelusuran satu per satu secara bertahap agar alurnya mudah diamati
     let indeksLangkah = 0;
     perbaruiSemuaMarker();
 
