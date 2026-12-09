@@ -13,13 +13,19 @@
     --kuning-hover: #F7DC88;
     --kuning-tekan: #EFCF6E;
     --kuning-garis: #EED07A;
+    --kuning-butter: #FFF6D9;
 
     --pink-pastel: #FFD6E7;
     --pink-lembut: #F8BFD3;
+    --pink-tua: #C85D87;
+    --pink-fanta: #FF2F92;
+    --pink-fanta-hover: #E51E7E;
+    --pink-fanta-tekan: #CC166D;
+    --pink-cerah: #FF6FB1;
     --pink-hover: #F1ACC4;
     --pink-tekan: #E699B4;
     --pink-garis: #E89FB9;
-    --pink-teks-aksen: #A94B6D;
+    --pink-teks-aksen: #D91B76;
 
     --latar-netral: #FFFBF5;
     --putih-kartu: #FFFFFF;
@@ -49,11 +55,11 @@ body {
     line-height: 1.45;
 }
 
-/* Focus state seragam tanpa warna biru/ungu bawaan browser */
+/* Focus state seragam dengan aksen pink fanta */
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-    outline: 2.5px solid var(--pink-garis);
+    outline: 2.5px solid var(--pink-fanta);
     outline-offset: 2px;
 }
 
@@ -72,7 +78,7 @@ a:focus-visible {
 .panel-kiri {
     width: 380px;
     flex-shrink: 0;
-    background-color: var(--latar-netral);
+    background-color: var(--kuning-butter);
     border-right: 1px solid var(--garis-batas);
     overflow-y: auto;
     overflow-x: hidden;
@@ -94,11 +100,11 @@ a:focus-visible {
 
 /* ===== 1. HEADER GRADASI PINK PASTEL & KUNING PASTEL ===== */
 .header-aplikasi {
-    background: linear-gradient(135deg, #F2A2BF 0%, var(--pink-pastel) 48%, var(--kuning-pastel) 100%);
+    background: linear-gradient(145deg, #F2A2BF 30%, var(--pink-pastel) 85%, var(--kuning-pastel) 100%);
     color: var(--teks-utama);
     padding: 18px 20px;
     box-shadow: 0 4px 14px rgba(232, 159, 185, 0.26);
-    border-bottom: 3px solid var(--kuning-lembut);
+    border-bottom: 3px solid var(--pink-fanta);
 }
 
 .label-matkul {
@@ -108,8 +114,8 @@ a:focus-visible {
     letter-spacing: 0.3px;
     background-color: var(--kuning-pastel);
     color: var(--teks-utama);
-    border: 1px solid var(--kuning-lembut);
-    box-shadow: 0 1px 4px rgba(85, 70, 75, 0.08);
+    border: 1.5px solid var(--pink-fanta);
+    box-shadow: 0 1px 6px rgba(255, 47, 146, 0.14);
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 8px;
@@ -195,9 +201,14 @@ a:focus-visible {
     justify-content: space-between;
     gap: 8px;
     background-color: var(--latar-netral);
-    border: 1px solid var(--garis-batas);
+    border: 1.5px solid var(--pink-lembut);
     border-radius: 10px;
     padding: 7px 10px;
+    transition: border-color 0.15s;
+}
+
+.item-titik:hover {
+    border-color: var(--pink-cerah);
 }
 
 .info-titik {
@@ -257,11 +268,12 @@ a:focus-visible {
 
 .tombol-hapus:hover {
     background-color: var(--pink-pastel);
-    color: var(--teks-utama);
+    color: var(--pink-fanta);
 }
 
 .tombol-hapus:active {
     background-color: var(--pink-lembut);
+    color: var(--pink-fanta-tekan);
 }
 
 /* ===== 3. PILIHAN MODE RADIO BERBENTUK KARTU ===== */
@@ -285,18 +297,19 @@ a:focus-visible {
 }
 
 .kartu-radio:hover {
-    border-color: var(--pink-lembut);
+    border-color: var(--pink-cerah);
     background-color: var(--latar-netral);
 }
 
 .kartu-radio.aktif {
-    border-color: var(--pink-garis);
+    border-color: var(--pink-fanta);
     background-color: var(--pink-pastel);
+    box-shadow: 0 2px 10px rgba(255, 47, 146, 0.14);
 }
 
 .kartu-radio input[type="radio"] {
     margin-top: 3px;
-    accent-color: var(--pink-teks-aksen);
+    accent-color: var(--pink-fanta);
     cursor: pointer;
 }
 
@@ -348,18 +361,19 @@ a:focus-visible {
 
 .tombol-utama {
     flex: 1;
-    background-color: var(--pink-lembut);
-    color: var(--teks-utama);
-    border: 1.5px solid var(--pink-garis);
-    box-shadow: 0 2px 6px rgba(85, 70, 75, 0.08);
+    background: var(--pink-fanta-hover);
+    color: #FFFFFF;
+    border: 1.5px solid var(--pink-fanta);
+    box-shadow: 0 3px 10px rgba(255, 47, 146, 0.28);
 }
 
 .tombol-utama:hover:not(:disabled) {
-    background-color: var(--pink-hover);
+    background: linear-gradient(135deg, var(--pink-fanta) 0%, var(--pink-fanta-hover) 100%);
+    box-shadow: 0 4px 12px rgba(255, 47, 146, 0.36);
 }
 
 .tombol-utama:active:not(:disabled) {
-    background-color: var(--pink-tekan);
+    background: var(--pink-fanta-tekan);
 }
 
 .tombol-sekunder {
@@ -379,11 +393,12 @@ a:focus-visible {
 .tombol-pastel {
     background-color: var(--pink-pastel);
     color: var(--teks-utama);
-    border: 1.5px solid var(--pink-lembut);
+    border: 1.5px solid var(--pink-fanta-tekan);
 }
 
 .tombol-pastel:hover:not(:disabled) {
     background-color: var(--pink-lembut);
+    border-color: var(--pink-cerah);
 }
 
 .tombol-pastel:active:not(:disabled) {
@@ -415,9 +430,9 @@ a:focus-visible {
 .status-animasi {
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--teks-utama);
-    background-color: var(--kuning-pastel);
-    border: 1px solid var(--kuning-lembut);
+    color: var(--pink-teks-aksen);
+    background-color: var(--pink-pastel);
+    border: 1px solid var(--pink-cerah);
     padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
@@ -558,7 +573,7 @@ a:focus-visible {
     font-size: 12.5px;
     color: var(--teks-utama);
     background-color: var(--kuning-pastel);
-    border-left: 3px solid var(--pink-lembut);
+    border-left: 3.5px solid var(--pink-fanta);
     padding: 8px 10px;
     border-radius: 6px;
 }
@@ -623,6 +638,7 @@ a:focus-visible {
 
 .tombol-bfs:hover {
     background: linear-gradient(135deg, var(--pink-lembut) 0%, var(--pink-hover) 100%);
+    border-color: var(--pink-fanta);
 }
 
 .tombol-bfs:active {
@@ -689,30 +705,40 @@ a:focus-visible {
     color: #FFFFFF;
     font-weight: 700;
     font-size: 12px;
-    transition: transform 0.15s;
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .marker-lingkaran:hover {
-    transform: scale(1.15);
+    transform: scale(1.18);
 }
 
+/* Marker lokasi biasa memakai Pink Fanta agar cerah dan menonjol di peta */
 .marker-biasa {
-    background-color: var(--pink-lembut);
+    background-color: var(--pink-fanta);
+    box-shadow: 0 0 0 2px rgba(255, 47, 146, 0.25), 0 3px 8px rgba(255, 47, 146, 0.45);
+}
+
+.marker-biasa:hover {
+    background-color: var(--pink-fanta-hover);
+    box-shadow: 0 0 0 4px rgba(255, 111, 177, 0.35), 0 4px 12px rgba(255, 47, 146, 0.55);
 }
 
 .marker-awal {
     background-color: var(--marker-awal);
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25), 0 3px 8px rgba(85, 70, 75, 0.38);
 }
 
 .marker-tujuan {
     background-color: var(--marker-tujuan);
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25), 0 3px 8px rgba(85, 70, 75, 0.38);
 }
 
-/* Marker BFS & DFS memakai kuning lembut berbingkai pink (tanpa warna ungu) */
+/* Marker BFS & DFS memakai kuning lembut berbingkai pink fanta (tanpa warna ungu) */
 .marker-penelusuran {
     background-color: var(--kuning-lembut);
-    border-color: var(--pink-garis);
+    border-color: var(--pink-fanta);
     color: var(--teks-utama);
+    box-shadow: 0 0 0 3px rgba(255, 47, 146, 0.22), 0 3px 8px rgba(85, 70, 75, 0.32);
     transform: scale(1.12);
 }
 
@@ -722,8 +748,8 @@ a:focus-visible {
     height: 34px;
     border-radius: 50%;
     background-color: var(--kuning-lembut);
-    border: 3px solid var(--pink-garis);
-    box-shadow: 0 3px 10px rgba(85, 70, 75, 0.35);
+    border: 3px solid var(--pink-fanta);
+    box-shadow: 0 0 0 3px rgba(255, 47, 146, 0.22), 0 3px 10px rgba(85, 70, 75, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
