@@ -12,13 +12,6 @@ Web interaktif untuk menentukan rute kunjungan ke beberapa titik tujuan di Kampu
 | **Visualisasi Jalur Bertumpuk** | Setiap ruas diberi warna berbeda dengan bingkai putih dan ketebalan mengecil bertahap agar ruas yang melewati jalan sama tetap terlihat. |
 | **Mode Belajar: BFS & DFS** | Simulasi penelusuran graph langkah demi langkah (marker menyala ungu bernomor) beserta urutan teksnya. |
 | **Popup Koordinat Peta** | Klik area kosong di peta untuk melihat koordinat `(lat, lng)` sehingga memudahkan penambahan data lokasi baru. |
-
----
-
-## Video Simulasi
-
-> **Link Video Simulasi:**
-
 ---
 
 ## Cara Menjalankan
@@ -28,7 +21,7 @@ Web interaktif untuk menentukan rute kunjungan ke beberapa titik tujuan di Kampu
 
 ---
 
-## Cara Memakai Aplikasi
+## Cara Memakai Web
 
 1. **Pilih Titik Awal:** Klik salah satu marker biru di peta. Marker berubah menjadi hijau bertanda **S**.
 2. **Pilih Titik Tujuan:** Klik satu atau beberapa marker lain. Marker tujuan berubah menjadi oranye bernomor (`1`, `2`, `3`, ...). Klik marker tujuan lagi atau klik tombol `×` di panel kiri untuk membatalkan.
