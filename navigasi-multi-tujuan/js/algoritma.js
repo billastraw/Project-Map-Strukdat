@@ -1,28 +1,14 @@
-/*
- * MODUL ALGORITMA GRAPH & NAVIGASI MULTI TUJUAN
- * ---------------------------------------------
- * File ini HANYA berisi logika struktur data graph dan algoritma.
- * Tidak ada kode DOM, HTML, atau Leaflet di sini supaya logika algoritma
- * terpisah bersih dari tampilan dan mudah dipresentasikan.
- */
-
-/**
- * 1. RUMUS HAVERSINE: menghitung jarak permukaan bumi antara dua titik koordinat.
- * Mengapa pakai Haversine, bukan Pythagoras biasa?
- * Karena bumi berbentuk bulat (bola), bukan bidang datar. Rumus Haversine
- * memperhitungkan kelengkungan bumi agar jarak dalam meter jauh lebih akurat.
+/**Rumus Haversine memperhitungkan kelengkungan bumi agar jarak dalam meter jauh lebih akurat.
  */
 function hitungJarakMeter(lat1, lng1, lat2, lng2) {
-    const radiusBumiMeter = 6371000; // jari-jari rata-rata bumi dalam meter
+    const radiusBumiMeter = 6371000;
 
-    // Ubah selisih derajat lintang dan bujur menjadi radian karena Math.sin/cos memakai radian
     const selisihLat = (lat2 - lat1) * (Math.PI / 180);
     const selisihLng = (lng2 - lng1) * (Math.PI / 180);
 
     const lat1Rad = lat1 * (Math.PI / 180);
     const lat2Rad = lat2 * (Math.PI / 180);
 
-    // Bagian inti rumus Haversine (menghitung sudut tengah di bola bumi)
     const a =
         Math.sin(selisihLat / 2) * Math.sin(selisihLat / 2) +
         Math.cos(lat1Rad) * Math.cos(lat2Rad) *
@@ -30,7 +16,6 @@ function hitungJarakMeter(lat1, lng1, lat2, lng2) {
 
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
-    // Bulatkan ke meter terdekat agar angka jarak rapi saat ditampilkan
     return Math.round(radiusBumiMeter * c);
 }
 
@@ -381,5 +366,64 @@ function ruteGreedy(graph, titikAwal, daftarTujuan) {
         urutan: urutan,
         ruas: ruas,
         total: total
+    };
+}
+
+/**
+ * 9. MEMBANGUN STRUKTUR DATA TREE DARI HASIL PENELUSURAN BFS
+ * Menggunakan fungsi bfs() yang sudah ada (urutanBfs) agar tidak menduplikasi BFS.
+ * Karena urutanBfs adalah urutan antrean FIFO saat node diperiksa oleh BFS,
+ * memproses setiap node di urutanBfs dan memeriksa tetangganya akan menemukan
+ * induk pertama (Parent) yang menemukan setiap node baru selama BFS.
+ *
+ * Setiap node dalam Tree menyimpan:
+ * - id: identitas node
+ * - parent: id node induk (null khusus untuk Root)
+ * - children: array id node anak sesuai urutan penemuan BFS
+ * - level: kedalaman node dari Root (Root = level 0)
+ */
+function bangunTreeBfs(graph, mulaiId) {
+    // Gunakan hasil penelusuran BFS yang sudah tersedia
+    const urutanBfs = bfs(graph, mulaiId);
+    if (urutanBfs.length === 0) {
+        return null;
+    }
+
+    const rootId = urutanBfs[0];
+    const nodes = {};
+
+    // Inisialisasi Root di level 0 dengan parent bernilai null
+    nodes[rootId] = {
+        id: rootId,
+        parent: null,
+        children: [],
+        level: 0
+    };
+
+    // Telusuri setiap node sesuai urutan penemuan BFS
+    for (let i = 0; i < urutanBfs.length; i++) {
+        const idInduk = urutanBfs[i];
+        const daftarTetangga = graph[idInduk];
+
+        for (let j = 0; j < daftarTetangga.length; j++) {
+            const idTetangga = daftarTetangga[j].ke;
+
+            // Hanya tambahkan tetangga yang belum pernah masuk ke Tree
+            // sehingga setiap node selain Root hanya memiliki tepat satu Parent
+            if (!nodes[idTetangga]) {
+                nodes[idTetangga] = {
+                    id: idTetangga,
+                    parent: idInduk,
+                    children: [],
+                    level: nodes[idInduk].level + 1
+                };
+                nodes[idInduk].children.push(idTetangga);
+            }
+        }
+    }
+
+    return {
+        rootId: rootId,
+        nodes: nodes
     };
 }

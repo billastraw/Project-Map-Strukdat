@@ -687,6 +687,100 @@ a:focus-visible {
     overflow-wrap: anywhere;
 }
 
+/* ===== 7. VISUALISASI TREE HASIL BFS (DAFTAR BULLET SEDERHANA) ===== */
+.kartu-tree-bfs {
+    background-color: var(--putih-kartu);
+    border: 1px solid var(--garis-batas);
+    border-radius: 14px;
+}
+
+.kartu-tree-bfs .judul-kartu {
+    margin-bottom: 10px;
+}
+
+/* Satu container pastel sederhana untuk daftar Tree dan ringkasan node */
+.wadah-tree-bfs {
+    background-color: var(--kuning-pastel);
+    border: 1px solid var(--pink-lembut);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-root-tree {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--pink-teks-aksen);
+}
+
+.daftar-node-tree,
+.subdaftar-tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Indentasi semakin menjorok ke kanan untuk setiap level children */
+.subdaftar-tree {
+    padding-left: 18px;
+    margin-top: 2px;
+}
+
+.cabang-tree {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-node-tree {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    max-width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--teks-utama);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.item-node-tree:hover {
+    background-color: var(--pink-pastel);
+}
+
+.item-node-tree.node-root {
+    font-weight: 700;
+    color: var(--pink-fanta);
+}
+
+.item-node-tree.node-terpilih {
+    background-color: var(--pink-fanta);
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.bullet-node-tree {
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.nama-node-tree {
+    overflow-wrap: anywhere;
+}
+
 /* ===== MARKER PETA (L.divIcon) ===== */
 .wadah-ikon-marker {
     background: transparent;
@@ -916,6 +1010,15 @@ a:focus-visible {
 
     .angka-total {
         font-size: 19px;
+    }
+
+    .subdaftar-tree {
+        padding-left: 14px;
+    }
+
+    .item-node-tree {
+        min-height: 32px;
+        font-size: 12.5px;
     }
 }
 

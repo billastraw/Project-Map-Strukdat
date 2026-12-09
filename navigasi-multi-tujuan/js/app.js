@@ -49,6 +49,10 @@ let idFrameAnimasi = null;           // id requestAnimationFrame agar bisa dijed
 let waktuFrameTerakhir = null;       // timestamp frame sebelumnya
 let statusAnimasiKendaraan = "kosong"; // "kosong", "siap", "berjalan", "jeda", "selesai"
 
+// State untuk Visualisasi Tree hasil BFS
+let treeBfsAktif = null;             // menyimpan objek { rootId, nodes } hasil bangunTreeBfs()
+let nodeTreeTerpilih = null;         // id node yang sedang dipilih pengguna di panel Tree
+
 // ===== 3. INISIALISASI PETA LEAFLET =====
 const peta = L.map("peta").setView([-7.2816, 112.7947], 16);
 
@@ -84,6 +88,10 @@ const tombolDfs = document.getElementById("tombol-dfs");
 const wadahHasilPenelusuran = document.getElementById("wadah-hasil-penelusuran");
 const judulPenelusuran = document.getElementById("judul-penelusuran");
 const teksUrutanPenelusuran = document.getElementById("teks-urutan-penelusuran");
+const pesanTreeKosong = document.getElementById("pesan-tree-kosong");
+const wadahTreeBfs = document.getElementById("wadah-tree-bfs");
+const infoRootTree = document.getElementById("info-root-tree");
+const daftarNodeTree = document.getElementById("daftar-node-tree");
 const elemenToast = document.getElementById("notifikasi-toast");
 
 // ===== 5. FUNGSI BANTU TAMPILAN =====
@@ -832,6 +840,13 @@ function jalankanModeBelajar(jenisAlgoritma) {
     teksUrutanPenelusuran.textContent = daftarNama.join(" → ");
     wadahHasilPenelusuran.classList.remove("tersembunyi");
 
+    // Bangun dan tampilkan Visualisasi Tree otomatis setiap kali BFS dijalankan
+    if (jenisAlgoritma === "BFS") {
+        treeBfsAktif = bangunTreeBfs(graphKampus, mulaiId);
+        nodeTreeTerpilih = mulaiId;
+        renderTreeBfs();
+    }
+
     // Nyalakan marker penelusuran satu per satu secara bertahap agar alurnya mudah diamati
     let indeksLangkah = 0;
     perbaruiSemuaMarker();
@@ -848,6 +863,89 @@ function jalankanModeBelajar(jenisAlgoritma) {
         petaMarker[idNode].setIcon(buatIkonMarker(idNode));
         indeksLangkah = indeksLangkah + 1;
     }, 380);
+}
+
+// ===== 8B. VISUALISASI TREE HASIL BFS =====
+
+/**
+ * Membuat satu baris daftar bullet berindentasi (• Nama Node) secara rekursif.
+ */
+function buatElemenCabangTree(idNode, adalahRoot) {
+    const node = treeBfsAktif.nodes[idNode];
+    const itemList = document.createElement("li");
+    itemList.className = "cabang-tree";
+
+    const tombolNode = document.createElement("button");
+    tombolNode.type = "button";
+    tombolNode.className = "item-node-tree";
+
+    if (adalahRoot) {
+        tombolNode.classList.add("node-root");
+    }
+    if (idNode === nodeTreeTerpilih) {
+        tombolNode.classList.add("node-terpilih");
+    }
+
+    const labelNama = adalahRoot
+        ? petaLokasi[idNode].nama + " (Root)"
+        : petaLokasi[idNode].nama;
+
+    tombolNode.innerHTML =
+        '<span class="bullet-node-tree">&bull;</span>' +
+        '<span class="nama-node-tree">' + labelNama + "</span>";
+
+    // Saat bullet/node diklik, beri highlight pink fanta pada node terpilih
+    tombolNode.addEventListener("click", function () {
+        nodeTreeTerpilih = idNode;
+        renderTreeBfs();
+    });
+
+    itemList.appendChild(tombolNode);
+
+    // Jika memiliki children, buat sub-daftar bersarang yang menjorok ke kanan
+    if (node.children.length > 0) {
+        const subDaftar = document.createElement("ul");
+        subDaftar.className = "subdaftar-tree";
+
+        for (let i = 0; i < node.children.length; i++) {
+            subDaftar.appendChild(buatElemenCabangTree(node.children[i], false));
+        }
+
+        itemList.appendChild(subDaftar);
+    }
+
+    return itemList;
+}
+
+/**
+ * Menggambar ulang panel Visualisasi Tree berdasarkan state treeBfsAktif.
+ */
+function renderTreeBfs() {
+    if (treeBfsAktif === null) {
+        pesanTreeKosong.classList.remove("tersembunyi");
+        wadahTreeBfs.classList.add("tersembunyi");
+        daftarNodeTree.innerHTML = "";
+        return;
+    }
+
+    pesanTreeKosong.classList.add("tersembunyi");
+    wadahTreeBfs.classList.remove("tersembunyi");
+
+    const namaRoot = petaLokasi[treeBfsAktif.rootId].nama;
+    infoRootTree.textContent = "Root: " + namaRoot;
+
+    if (nodeTreeTerpilih === null || !treeBfsAktif.nodes[nodeTreeTerpilih]) {
+        nodeTreeTerpilih = treeBfsAktif.rootId;
+    }
+
+    daftarNodeTree.innerHTML = "";
+    daftarNodeTree.appendChild(buatElemenCabangTree(treeBfsAktif.rootId, true));
+}
+
+function resetTreeBfs() {
+    treeBfsAktif = null;
+    nodeTreeTerpilih = null;
+    renderTreeBfs();
 }
 
 // ===== 9. EVENT LISTENER TOMBOL, RADIO, DAN PETA =====
@@ -886,6 +984,7 @@ tombolReset.addEventListener("click", function () {
     hentikanModeBelajar();
     bersihkanHasilRute();
     wadahHasilPenelusuran.classList.add("tersembunyi");
+    resetTreeBfs();
     perbaruiPanelPilihan();
     perbaruiSemuaMarker();
     peta.setView([-7.2816, 112.7947], 16);
@@ -924,3 +1023,4 @@ gambarSemuaJalanDasar();
 buatSemuaMarker();
 perbaruiPanelPilihan();
 perbaruiTampilanKontrolAnimasi("Belum ada rute");
+renderTreeBfs();
