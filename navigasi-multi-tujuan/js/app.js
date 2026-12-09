@@ -1,22 +1,11 @@
-/*
- * PENGENDALI TAMPILAN & INTERAKSI PETA (app.js)
- * ---------------------------------------------
- * File ini menghubungkan data (data.js) dan algoritma (algoritma.js)
- * dengan peta Leaflet serta tombol/panel di halaman HTML.
- */
-
-// ===== 1. PERSIAPAN DATA & GRAPH =====
-// Bangun graph (adjacency list) sekali saat halaman dimuat
 const graphKampus = buatGraph(daftarLokasi, daftarJalan);
 
-// Buat objek lookup agar mencari detail lokasi berdasarkan id cepat dan mudah
 const petaLokasi = {};
 for (let i = 0; i < daftarLokasi.length; i++) {
     const lokasi = daftarLokasi[i];
     petaLokasi[lokasi.id] = lokasi;
 }
 
-// Palet warna berbeda untuk setiap ruas perjalanan (leg)
 const warnaRuas = [
     "#ef4444", // merah
     "#2563eb", // biru
@@ -30,7 +19,6 @@ const warnaRuas = [
     "#14b8a6"  // teal
 ];
 
-// ===== 2. STATE (KONDISI) APLIKASI =====
 let titikAwal = null;                // id lokasi titik awal (string) atau null
 let daftarTujuan = [];               // array berisi id lokasi tujuan sesuai urutan klik
 let modeAktif = "urut";              // "urut" atau "greedy"
@@ -149,13 +137,6 @@ function gambarSemuaJalanDasar() {
     }
 }
 
-/**
- * Membuat ikon lingkaran (L.divIcon) sesuai peran lokasi saat ini:
- * - kuning lembut bernomor jika sedang dalam mode belajar BFS/DFS
- * - hijau "S" jika titik awal
- * - oranye bernomor jika tujuan (mengikuti urutan kunjungan sebenarnya jika rute sudah dihitung)
- * - pink lembut kecil jika lokasi biasa
- */
 function buatIkonMarker(idLokasi) {
     // Cek mode belajar terlebih dahulu agar highlight penelusuran terlihat jelas
     if (petaUrutanPenelusuran[idLokasi] !== undefined) {
@@ -371,16 +352,6 @@ function perbaruiPanelPilihan() {
     }
 }
 
-// ===== 7. PERHITUNGAN & PENGGAMBARAN RUTE =====
-
-/**
- * Menggambar seluruh ruas rute di peta.
- * Logika penting agar dua ruas yang lewat jalan sama tetap terlihat:
- * 1. Gambar SEMUA garis putih terlebih dahulu (sebagai bingkai/outline bawah),
- *    BARU gambar SEMUA garis berwarna di atasnya.
- * 2. Ruas yang lebih awal digambar lebih TEBAL, sehingga saat ruas berikutnya
- *    yang lebih tipis digambar di atasnya, warna ruas awal tetap terlihat di sisi kiri-kanan.
- */
 function gambarRuteDiPeta(hasilRute) {
     layerRute.clearLayers();
 
@@ -445,10 +416,6 @@ function gambarRuteDiPeta(hasilRute) {
     }
 }
 
-/**
- * Menampilkan ringkasan chip urutan kunjungan, rincian tiap ruas,
- * total jarak, dan kalimat perbandingan dengan mode lainnya.
- */
 function tampilkanKartuHasil(hasilUtama, hasilPembanding) {
     // 1. Chip urutan kunjungan: S Nama -> 1 Nama -> 2 Nama ...
     wadahChipUrutan.innerHTML = "";
@@ -573,12 +540,6 @@ function hitungRute() {
     siapkanKendaraanDiPeta(hasilUtama);
 }
 
-// ===== 7B. ANIMASI KENDARAAN MENGIKUTI JALUR RUTE =====
-
-/**
- * Menggabungkan seluruh node `jalur` dari setiap ruas menjadi satu daftar koordinat berurutan.
- * Dengan cara ini kendaraan melewati setiap node perantara hasil Dijkstra, bukan memotong lurus.
- */
 function kumpulkanTitikJalurAnimasi(hasilRute) {
     const titikLengkap = [];
 
@@ -607,9 +568,6 @@ function kumpulkanTitikJalurAnimasi(hasilRute) {
     return titikLengkap;
 }
 
-/**
- * Membuat ikon kendaraan (mobil mini) menggunakan L.divIcon tanpa library tambahan.
- */
 function buatIkonKendaraan() {
     return L.divIcon({
         className: "wadah-ikon-marker",
@@ -624,9 +582,6 @@ function buatIkonKendaraan() {
     });
 }
 
-/**
- * Memperbarui label status dan kondisi aktif/nonaktif tombol animasi kendaraan.
- */
 function perbaruiTampilanKontrolAnimasi(teksStatus) {
     statusAnimasiElemen.textContent = teksStatus;
 
@@ -649,9 +604,6 @@ function perbaruiTampilanKontrolAnimasi(teksStatus) {
     }
 }
 
-/**
- * Menghentikan loop requestAnimationFrame dan (opsional) menghapus marker kendaraan dari peta.
- */
 function hentikanAnimasiKendaraan(hapusMarker) {
     if (idFrameAnimasi !== null) {
         cancelAnimationFrame(idFrameAnimasi);
@@ -672,9 +624,6 @@ function hentikanAnimasiKendaraan(hapusMarker) {
     }
 }
 
-/**
- * Menempatkan marker kendaraan di titik awal rute yang baru dihitung dan mengaktifkan tombol animasi.
- */
 function siapkanKendaraanDiPeta(hasilRute) {
     hentikanAnimasiKendaraan(true);
 
@@ -695,9 +644,6 @@ function siapkanKendaraanDiPeta(hasilRute) {
     perbaruiTampilanKontrolAnimasi("Siap dijalankan");
 }
 
-/**
- * Menggerakkan kendaraan sedikit demi sedikit tiap frame menggunakan interpolasi linear.
- */
 function langkahAnimasiKendaraan(waktuSekarang) {
     if (statusAnimasiKendaraan !== "berjalan") {
         return;
@@ -865,11 +811,6 @@ function jalankanModeBelajar(jenisAlgoritma) {
     }, 380);
 }
 
-// ===== 8B. VISUALISASI TREE HASIL BFS =====
-
-/**
- * Membuat satu baris daftar bullet berindentasi (• Nama Node) secara rekursif.
- */
 function buatElemenCabangTree(idNode, adalahRoot) {
     const node = treeBfsAktif.nodes[idNode];
     const itemList = document.createElement("li");
@@ -917,9 +858,6 @@ function buatElemenCabangTree(idNode, adalahRoot) {
     return itemList;
 }
 
-/**
- * Menggambar ulang panel Visualisasi Tree berdasarkan state treeBfsAktif.
- */
 function renderTreeBfs() {
     if (treeBfsAktif === null) {
         pesanTreeKosong.classList.remove("tersembunyi");
@@ -948,9 +886,6 @@ function resetTreeBfs() {
     renderTreeBfs();
 }
 
-// ===== 9. EVENT LISTENER TOMBOL, RADIO, DAN PETA =====
-
-// Ganti mode rute (Sesuai Urutan vs Otomatis Greedy)
 const daftarRadioMode = document.querySelectorAll('input[name="modeRute"]');
 for (let i = 0; i < daftarRadioMode.length; i++) {
     daftarRadioMode[i].addEventListener("change", function (event) {
@@ -1018,7 +953,6 @@ window.addEventListener("resize", function () {
     peta.invalidateSize();
 });
 
-// ===== 10. JALANKAN SAAT HALAMAN PERTAMA KALI DIBUKA =====
 gambarSemuaJalanDasar();
 buatSemuaMarker();
 perbaruiPanelPilihan();
